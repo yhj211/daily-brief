@@ -125,7 +125,7 @@
 </div>
 
 <script>
-/* ============ 频道与查询（5 个请求，含 Maybank/CIMB 专属；带重试与兜底规避免费层限流） ============ */
+/* ============ 频道与查询（7 个请求，含 Maybank/CIMB 本土与海外分支专属；带重试与兜底规避免费层限流） ============ */
 const CHANNELS = [
   {key:'foryou', label:'推荐'},
   {key:'ai', label:'AI'},
@@ -141,7 +141,9 @@ const QUERIES = [
   {dflt:'finance',  q:'Malaysia when:2d'},
   {dflt:'security', q:'ransomware OR cyberattack OR "data breach" when:3d'},
   {dflt:'dc',       q:'"data center" OR datacenter OR hyperscale when:3d'},
-  {dflt:'banks',    q:'Maybank OR CIMB when:3d'},
+  {dflt:'banks',    q:'Maybank OR CIMB when:7d'},
+  // 两大行海外分支独立查询：CIMB Niaga 印尼、CIMB Thai、Maybank Indonesia、Maybank/CIMB 新加坡与菲律宾、Maybank Kim Eng
+  {dflt:'banks',    q:'"CIMB Niaga" OR "CIMB Thai" OR "Maybank Indonesia" OR "Bank Maybank Indonesia" OR "Maybank Singapore" OR "CIMB Singapore" OR "Maybank Philippines" OR "CIMB Philippines" OR "Maybank Kim Eng" when:7d'},
   {dflt:'huawei_fin', q:'Huawei ("Digital Finance" OR banking OR bank OR "financial institution" OR financial OR insurer OR insurance OR "strategic partnership" OR "strategic cooperation") when:7d'},
 ];
 const CACHE_KEY='daily_brief_cache_v2', KEY_NAME='rss2json_key';
@@ -195,7 +197,7 @@ const TAG_KW={
   '勒索/安全':['ransom','cyber','malware','breach','hacker','phishing','botnet','vulnerability'],
   '数据中心':['data center','datacenter','hyperscale','colocation','server farm'],
   '政府投资':['government','sovereign','ministry','infrastructure','subsidy','public investment','state-owned'],
-  '两大行':['maybank','cimb','malayan banking'],
+  '两大行':['maybank','cimb','malayan banking','cimb niaga','cimb thai','maybank indonesia','maybank singapore','maybank philippines','maybank kim eng'],
   '华为金融':['digital finance','huawei bank','huawei financial','huawei banking','huawei insurer','华为'],
   'AI':['artificial intelligence','ai','llm','openai','anthropic','nvidia','machine learning','gpu','generative'],
 };
@@ -214,7 +216,7 @@ const DC_WORDS=['data center','datacenter','data centre','hyperscale','hyperscal
 const GOV_WORDS=['government','govt','state-owned','sovereign','ministry','minister','federal','public fund','public investment','infrastructure','subsidy','khazanah','glc'];
 const FIN_WORDS=['bank','finance','opr','interest rate','monetary','sukuk','ringgit','fiscal','insurance','loan','bursa','inflation','bond','takaful'];
 const AI_WORDS=['artificial intelligence','ai','llm','openai','anthropic','deepmind','nvidia','machine learning','gpu','generative'];
-const BANK_WORDS=['maybank','cimb','malayan banking'];
+const BANK_WORDS=['maybank','cimb','malayan banking','cimb niaga','cimb thai','maybank indonesia','bank maybank indonesia','maybank singapore','cimb singapore','maybank philippines','cimb philippines','maybank kim eng'];
 // 华为金融：主体词 + 金融正面词；消费电子排除词（耳机/手机/充电宝等，防止污染华为金融频道）
 const HUAWEI_WORDS=['huawei','华为'];
 const HUAWEI_FIN_WORDS=['digital finance','banking','bank','banco','banca','banque','banc','financial','financial institution','financial services','fintech','insurer','insurance','takaful','payment','core banking','digital bank','strategic partnership','strategic cooperation','金融','银行','保险'];

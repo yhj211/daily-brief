@@ -141,9 +141,9 @@ const QUERIES = [
   {dflt:'finance',  q:'Malaysia when:2d'},
   {dflt:'security', q:'ransomware OR cyberattack OR "data breach" when:3d'},
   {dflt:'dc',       q:'"data center" OR datacenter OR hyperscale when:3d'},
-  {dflt:'banks',    q:'Maybank OR CIMB when:7d'},
-  // 两大行海外分支独立查询：CIMB Niaga 印尼、CIMB Thai、Maybank Indonesia、Maybank/CIMB 新加坡与菲律宾、Maybank Kim Eng
-  {dflt:'banks',    q:'"CIMB Niaga" OR "CIMB Thai" OR "Maybank Indonesia" OR "Bank Maybank Indonesia" OR "Maybank Singapore" OR "CIMB Singapore" OR "Maybank Philippines" OR "CIMB Philippines" OR "Maybank Kim Eng" when:7d'},
+  {dflt:'banks',    q:'Maybank OR CIMB when:3d'},
+  // 两大行海外分支独立查询：CIMB Niaga 印尼、CIMB Thai、Maybank Indonesia、Maybank/CIMB 新加坡与菲律宾、Maybank Kim Eng（3 天窗口，7 天会触发中转限流）
+  {dflt:'banks',    q:'"CIMB Niaga" OR "CIMB Thai" OR "Maybank Indonesia" OR "Bank Maybank Indonesia" OR "Maybank Singapore" OR "CIMB Singapore" OR "Maybank Philippines" OR "CIMB Philippines" OR "Maybank Kim Eng" when:3d'},
   {dflt:'huawei_fin', q:'Huawei ("Digital Finance" OR banking OR bank OR "financial institution" OR financial OR insurer OR insurance OR "strategic partnership" OR "strategic cooperation") when:7d'},
 ];
 const CACHE_KEY='daily_brief_cache_v2', KEY_NAME='rss2json_key';

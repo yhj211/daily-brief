@@ -226,7 +226,7 @@ const HUAWEI_FIN_WORDS=['digital finance','banking','bank','banco','banca','banq
 // 强业务信号：低歧义词，命中才允许进华为金融；单独 bank/financial 为弱信号（central bank、financial markets 会误命中）
 const HUAWEI_STRONG_WORDS=['digital finance','banking','banco','banca','banque','banc','financial institution','financial services','fintech','insurer','insurance','takaful','payment','core banking','digital bank','strategic partnership','strategic cooperation'];
 const CONSUMER_WORDS=['earbuds','freebuds','earphone','headphone','power bank','mate','tri-fold','foldable','smartphone','cell phone','tablet','smartwatch','手机','耳机','充电宝','平板','手表'];
-const TRADE_WORDS=['export control','export controls','export restriction','export restrictions','entity list','trade restriction','trade restrictions','sanctions','sanction','blacklist','blacklisted','trade ban','import ban','embargo','bureau of industry and security','bis','de-risking','decoupling'];
+const TRADE_WORDS=['export control','export controls','export restriction','export restrictions','entity list','trade restriction','trade restrictions','sanctions','sanction','blacklist','blacklisted','trade ban','import ban','embargo','bureau of industry and security','bis','de-risking','decoupling','smuggling','smuggle','smuggled','diversion','subpoena','export ban','chip ban','licensing','license requirement','compliance officer','senate hearing','congressional hearing','leakage','leakages','china chip','china chips','china chip sales'];
 function multiSections(title,dflt){
   const t=title.toLowerCase();
   const has=words=>words.some(w=>{const p=w.includes(' ')?escRe(w):'\\b'+escRe(w)+'\\b';return new RegExp(p).test(t);});

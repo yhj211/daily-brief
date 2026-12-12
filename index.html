@@ -130,7 +130,7 @@ const CHANNELS = [
   {key:'foryou', label:'推荐'},
   {key:'ai', label:'AI'},
   {key:'finance', label:'金融'},
-  {key:'banks', label:'两大行'},
+  {key:'banks', label:'银行业'},
   {key:'huawei_fin', label:'华为金融'},
   {key:'security', label:'安全'},
   {key:'dc', label:'数据中心'},
@@ -142,13 +142,16 @@ const QUERIES = [
   {dflt:'finance',  q:'Malaysia when:2d'},
   {dflt:'security', q:'ransomware OR cyberattack OR "data breach" when:3d'},
   {dflt:'dc',       q:'"data center" OR datacenter OR hyperscale when:3d'},
-  {dflt:'banks',    q:'Maybank OR CIMB when:3d'},
-  // 两大行海外分支独立查询：CIMB Niaga 印尼、CIMB Thai、Maybank Indonesia、Maybank/CIMB 新加坡与菲律宾、Maybank Kim Eng（3 天窗口，7 天会触发中转限流）
+  // 六大行综合（Maybank/CIMB/RHB/丰隆/安银行）
+  {dflt:'banks',    q:'Maybank OR CIMB OR RHB OR "Hong Leong Bank" OR AmBank OR AMMB when:3d'},
+  // 海外分支独立查询：CIMB Niaga 印尼、CIMB Thai、Maybank Indonesia、新马菲分支、Maybank Kim Eng（3 天窗口）
   {dflt:'banks',    q:'"CIMB Niaga" OR "CIMB Thai" OR "Maybank Indonesia" OR "Bank Maybank Indonesia" OR "Maybank Singapore" OR "CIMB Singapore" OR "Maybank Philippines" OR "CIMB Philippines" OR "Maybank Kim Eng" when:3d'},
-  // CIMB 聚焦：独立查询，避免被体量更大的 Maybank 新闻挤出前 10 条
-  {dflt:'banks',    q:'CIMB when:3d'},
-  // 两大行公司行动：财报/股息/资本充足率/回购/剥离并购/股价异动，强信号词让结果精准
-  {dflt:'banks',    q:'(CIMB OR Maybank) (dividend OR earnings OR "quarterly results" OR "financial results" OR "net profit" OR profit OR buyback OR CET1 OR "common equity tier" OR ROE OR "return on equity" OR divestment OR disposal OR divestiture OR acquisition OR "shares rose" OR "shares fell" OR "shares jumped" OR "shares gained" OR "shares surged") when:3d'},
+  // 中小银行聚焦：RHB/丰隆/安银行，避免被体量更大的 Maybank/CIMB 挤出
+  {dflt:'banks',    q:'RHB OR "Hong Leong Bank" OR AmBank OR AMMB when:3d'},
+  // 六大行公司行动：财报/股息/资本/回购/剥离并购/股价异动，强信号词让结果精准
+  {dflt:'banks',    q:'(Maybank OR CIMB OR RHB OR "Hong Leong Bank" OR AmBank) (dividend OR earnings OR "quarterly results" OR "financial results" OR "net profit" OR profit OR buyback OR CET1 OR "common equity tier" OR ROE OR "return on equity" OR divestment OR disposal OR divestiture OR acquisition OR "shares rose" OR "shares fell" OR "shares jumped" OR "shares gained" OR "shares surged" OR "shares dropped" OR "shares slip") when:3d'},
+  // 六大行人事变动：董事会/C级/IT科技高管（结果集小，7 天窗口）
+  {dflt:'banks',    q:'(Maybank OR CIMB OR RHB OR "Hong Leong Bank" OR AmBank) (appoints OR appointment OR resigns OR "step down" OR director OR CEO OR CFO OR CIO OR CTO OR "managing director" OR boardroom OR succession) when:7d'},
   {dflt:'huawei_fin', q:'Huawei ("Digital Finance" OR banking OR bank OR "financial institution" OR financial OR insurer OR insurance OR "strategic partnership" OR "strategic cooperation") when:7d'},
   // 地缘科技与出口管制：强制“管制词 AND 科技词”双条件收窄结果集，3 天窗口
   {dflt:'geopolitics', q:'("export controls" OR "export restrictions" OR "entity list" OR "trade restriction" OR sanctions OR blacklist OR embargo) (semiconductor OR "AI chips" OR chips OR technology OR Nvidia OR Huawei OR semiconductor equipment) when:3d'},
@@ -223,7 +226,13 @@ const DC_WORDS=['data center','datacenter','data centre','hyperscale','hyperscal
 const GOV_WORDS=['government','govt','state-owned','sovereign','ministry','minister','federal','public fund','public investment','infrastructure','subsidy','khazanah','glc'];
 const FIN_WORDS=['bank','finance','opr','interest rate','monetary','sukuk','ringgit','fiscal','insurance','loan','bursa','inflation','bond','takaful'];
 const AI_WORDS=['artificial intelligence','ai','llm','openai','anthropic','deepmind','nvidia','machine learning','gpu','generative'];
-const BANK_WORDS=['maybank','cimb','malayan banking','cimb niaga','cimb thai','maybank indonesia','bank maybank indonesia','maybank singapore','cimb singapore','maybank philippines','cimb philippines','maybank kim eng'];
+const BANK_WORDS=['maybank','cimb','malayan banking','cimb niaga','cimb thai','maybank indonesia','bank maybank indonesia','maybank singapore','cimb singapore','maybank philippines','cimb philippines','maybank kim eng',
+ // RHB 兴业
+ 'rhb','rhb bank','rhb islamic','rhb investment bank','rhb banking group',
+ // Hong Leong 丰隆
+ 'hong leong bank','hong leong islamic bank','hlbank','hong leong financial group','hlfg',
+ // AmBank 安银行
+ 'ambank','ambank group','ambank islamic','aminvestment bank','ammb','ammb holdings'];
 // 华为金融：主体词 + 金融正面词；消费电子排除词（耳机/手机/充电宝等，防止污染华为金融频道）
 const HUAWEI_WORDS=['huawei','华为'];
 const HUAWEI_FIN_WORDS=['digital finance','banking','bank','banco','banca','banque','banc','financial','financial institution','financial services','fintech','insurer','insurance','takaful','payment','core banking','digital bank','strategic partnership','strategic cooperation','金融','银行','保险'];

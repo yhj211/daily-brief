@@ -292,16 +292,16 @@ async function fetchQuery(def){
 function sourceOf(title,fb){const i=title.lastIndexOf(' - ');return i>=0?title.slice(i+3):(fb||'Google News');}
 function cleanTitle(title){const i=title.lastIndexOf(' - ');return i>=0?title.slice(0,i):title;}
 function normTitle(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
-// 营销/活动/交易挑战类非业务内容过滤（与 Python 侧规则对齐）
-const JUNK_RE=/industry event|webinar|conference|summit|awards?|data center world|magazine|forum|trading challenge|live trading|entry price|giveaway|promo(?:tion)? code|stock picks?/i;
-function isJunk(title){return JUNK_RE.test(title);}
+// 非业务内容过滤：营销/活动、观点分析、券商研报、体育娱乐（与 Python 侧规则对齐）
+const JUNK_RE=/industry event|webinar|conference|summit|awards?|data center world|magazine|forum|trading challenge|live trading|entry price|giveaway|promo(?:tion)? code|stock picks?|checking|before you|should you|buy or sell|is it time|here's why|stock forecast|price target|what to expect|how to trade|bull or bear|securities (cuts|raises|lowers|trims|upgrades|downgrades|slashes)|earnings forecasts?|football|soccer|badminton|\bleague\b|tournament|stadium|finalist|semi-?final|\bcoach\b|\bgoal\b|champion|trophy|\bsport|cricket|rugby|\btennis\b|\bgolf\b|hockey|olympic|athletic/i;
+function isJunk(text){return JUNK_RE.test(text);}
 function jaccard(a,b){const A=new Set(a.split()),B=new Set(b.split());
   if(!A.size||!B.size)return 0;let c=0;for(const x of A)if(B.has(x))c++;return c/(A.size+B.size-c);}
 // 事件强 token：含数字的词 + 长度>=5 的词，用于识别同事件的不同措辞（与 Python 对齐）
 function strongTokens(title){return new Set(normTitle(title).split(' ').filter(w=>w&&(/\d/.test(w)||w.length>=5)));}
 function tokenJaccard(a,b){if(!a.size||!b.size)return 0;let c=0;for(const x of a)if(b.has(x))c++;return c/(a.size+b.size-c);}
 function normalize(x,dflt){
-  if(isJunk(x.title))return null;        // 营销/活动/交易挑战类，排除
+  if(isJunk(x.title+' '+(x.desc||'')))return null;   // 营销/观点/研报/体育类，排除
   const title=cleanTitle(x.title);
   const date=x.pub?new Date(x.pub):null;
   return {id:x.link,title,link:x.link,date:date?date.getTime():0,
